@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เช็กลดหย่อนภาษีปี 69</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap">
+<style>
+/* VOICE: มั่นคง มั่นใจ — calm, trustworthy money tool in plain Thai
+   IDEA: a savings-insurance planning worksheet; each line has its limit and a gauge
+   PICTURE: teal brand band with flowing wave, deep-teal result panel with yellow headline number
+   COLOUR and TYPE: CI Kit — Teal #006D68, Green #00B386, Yellow #FFC300, Deep #004D47, Light #E6F7F3, Neutral #F5F7FA; Sarabun + Montserrat
+   LAYOUT: worksheet left, sticky result right; result first under 900px */
+:root{color-scheme:light;--teal:#006D68;--green:#00B386;--yel:#FFC300;--deep:#004D47;--light:#E6F7F3;--neu:#F5F7FA;--bg:var(--neu);--card:#fff;--line:#DCE7E4;--ink:#0F2E2B;--mute:#5A716D}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Sarabun","Montserrat",system-ui,sans-serif;overflow-x:clip}
+.num{font-family:"Montserrat","Sarabun",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.hero{position:relative;background:linear-gradient(120deg,var(--deep) 0%,var(--teal) 55%,var(--green) 100%);color:#fff;overflow:hidden}
+.hero .band{position:relative;z-index:1;padding-bottom:clamp(56px,7vw,96px)}
+.hero svg.wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:110px;z-index:0}
+.hero .dots{position:absolute;right:max(5vw,16px);top:28px;width:120px;height:70px;opacity:.35;background:radial-gradient(#fff 1.5px,transparent 1.6px) 0 0/14px 14px}
+.brand{display:flex;align-items:center;gap:10px;font:600 15px "Montserrat",sans-serif;letter-spacing:.2px;margin-bottom:18px;color:var(--light)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.15;margin:0 0 10px;font-weight:700;text-wrap:balance}
+h1 em{font-style:italic;color:var(--yel)}
+.lead{color:#D6F0EA;margin:0;max-width:62ch}
+.pill{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:16px;color:#fff}
+.pill span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--yel);margin-right:8px;vertical-align:3px}
+.days{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 16px;background:var(--yel);color:var(--deep);border-radius:999px;font-size:15px;font-weight:600}
+.wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start;margin-top:-40px;position:relative;z-index:2}
+.sheet section{background:var(--card);border-radius:18px;padding:20px 20px 8px;margin-bottom:16px;box-shadow:0 2px 0 var(--line),0 8px 24px rgba(0,77,71,.06)}
+.sheet h2{font-size:21px;margin:0 0 2px;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:10px}
+.sheet section.closed{padding-bottom:20px}
+.sheet h2 .sh{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.sheet h2 .st{flex:1;display:flex;flex-direction:column}
+.sheet .ss{font-size:14px;font-weight:500;color:var(--mute);display:none}
+.sheet section.closed .ss{display:block}
+.sheet h2 svg.chev{width:36px;height:36px;padding:8px;border-radius:50%;background:transparent;stroke:var(--mute);transition:transform .25s}
+.sheet h2 .sh:hover svg.chev{background:var(--light)}
+.sheet section.closed svg.chev{transform:rotate(-90deg)}
+.sheet .sb{margin-top:2px}
+.sheet h2 svg{flex:none;width:34px;height:34px;padding:7px;border-radius:50%;background:var(--light);stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sheet .sub{color:var(--mute);font-size:15px;margin:0 0 10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:6px 14px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.row label{font-weight:600}
+.row small{display:block;color:var(--mute);font-size:14px;font-weight:400;line-height:1.45}
+input[type=number]{width:100%;font:500 16px "Montserrat",sans-serif;background:#fff;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;text-align:right}
+input[type=number]:focus{border-color:var(--teal)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.step{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.step button{min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--teal);background:#fff;color:var(--teal);font:600 20px "Montserrat",sans-serif;cursor:pointer}
+.step button:hover{background:var(--light)}
+.step span{min-width:2ch;text-align:center;font:600 18px "Montserrat",sans-serif;color:var(--deep)}
+.tog{min-height:44px;width:100%;border-radius:999px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);font:600 16px "Sarabun",sans-serif;padding:0 14px;cursor:pointer}
+.tog[aria-pressed=true]{background:var(--teal);color:#fff}
+.gauge{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.bar{flex:1;height:8px;border-radius:4px;background:var(--light);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:4px;transition:width .3s}
+.bar i.full{background:var(--teal)}
+.gauge b{color:var(--teal);font-weight:700}
+.res{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;background:var(--deep);color:#fff;border-radius:22px;padding:24px;box-shadow:0 12px 32px rgba(0,77,71,.25)}
+.bhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
+.bhead h3{margin:0}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.12)}
+.seg button{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#B9DCD5;font:600 15px "Sarabun",sans-serif;cursor:pointer}
+.seg button[aria-selected=true]{background:#fff;color:var(--deep)}
+[hidden]{display:none!important}
+.mini{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border:0;border-radius:16px;background:var(--deep);color:#fff;font:600 15px "Sarabun",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;text-align:left}
+.mini b{font:700 22px "Montserrat",sans-serif;color:var(--yel)}
+.mini .tier{margin:0}
+.rhead{position:sticky;top:-24px;z-index:3;margin:-24px -24px 0;padding:24px 24px 14px;background:var(--deep);transition:box-shadow .2s}
+.res.stuck .rhead{box-shadow:0 10px 16px -8px rgba(0,0,0,.35)}
+.res::after{z-index:4;content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0,179,134,.45),transparent 70%);pointer-events:none}
+.res .k{color:#B9DCD5;font-size:15px;margin:0}
+.big{font:700 clamp(44px,7vw,62px)/1.05 "Montserrat",sans-serif;margin:6px 0 8px;color:var(--yel)}
+.big small{font-size:.32em;color:#fff;margin-left:8px;font-weight:500}
+.ref{font-size:16px;margin:0 0 6px}
+.ref b{color:var(--yel)}
+.fall{display:flex;height:32px;border-radius:999px;overflow:hidden;margin:16px 0 10px;background:rgba(255,255,255,.12)}
+.fall div{transition:flex-basis .3s}
+.legend{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:15px;color:#B9DCD5}
+.legend span:nth-child(even){text-align:right;color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0}
+.res h3{font-size:20px;margin:24px 0 2px;color:#fff}
+.todo{list-style:none;margin:8px 0 0;padding:0;background:#fff;color:var(--ink);border-radius:14px;padding:4px 14px}
+.todo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:11px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo .nm{font-weight:600;color:var(--deep)}
+.todo .sv{text-align:right;font-weight:700;color:var(--deep);background:var(--yel);border-radius:999px;padding:0 10px;font-size:14px;align-self:start}
+.todo .mt{color:var(--mute);font-size:14px;grid-column:1/-1}
+.empty{color:var(--mute);font-size:15px;padding:12px 0}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.tools button{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #fff;background:transparent;color:#fff;font:600 15px "Sarabun",sans-serif;cursor:pointer}
+.tools button:hover{background:rgba(255,255,255,.1)}
+.tools .cta{width:auto;margin:0;border:0;background:var(--yel);color:var(--deep);font-weight:700}
+.tools .cta:hover{background:var(--yel);filter:brightness(1.05)}
+.tools button{flex:1 1 0;min-width:max-content;white-space:nowrap;padding:0 12px;justify-content:center}.tools .cta{gap:6px}
+.tier{display:inline-block;margin-left:8px;padding:2px 12px;border-radius:999px;background:var(--green);color:#fff;font:600 15px "Sarabun",sans-serif;vertical-align:middle}
+.brk{margin:8px 0 0;background:#fff;color:var(--ink);border-radius:14px;padding:4px 10px 6px}
+.brk table{width:100%;table-layout:auto;border-collapse:collapse;font-size:14px}
+.brk th{font-weight:600;color:var(--mute);font-size:13px;text-align:left;padding:8px 4px 6px;border-bottom:1px solid var(--line)}
+.brk th:nth-child(n+3),.brk td:nth-child(n+3){text-align:right}
+.brk td{padding:7px 4px;border-bottom:1px solid var(--line);color:var(--deep);white-space:nowrap}
+.brk .rt{display:inline-block;min-width:3em;padding:0 6px;border-radius:999px;background:var(--light);color:var(--teal);font:600 13px "Montserrat",sans-serif;text-align:center}
+.brk tr.cur td{background:#FFF8DC;font-weight:700}.brk tr.cur .rt{background:var(--yel);color:var(--deep)}
+.brk .you{font-size:13px;color:#8A6A00}
+.brk tr.off td{color:#9DB1AD}.brk tr.off .rt{background:var(--neu);color:#9DB1AD}
+.brk tfoot td:last-child{text-align:right}.brk tfoot td{border-bottom:0;border-top:2px solid var(--deep);font-weight:700;padding-top:9px}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.bk:first-child{border-top:0}
+.bk .rg{color:var(--deep);font-weight:600}
+.bk .rg .num{font-weight:500}
+.bk .rt{display:inline-block;min-width:3.4em;margin-right:6px;padding:0 8px;border-radius:999px;background:var(--light);color:var(--teal);font:600 13px "Montserrat",sans-serif;text-align:center}
+.bk .tx{text-align:right;font-weight:700;color:var(--deep)}
+.bk .mb{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
+.bk .mb .bar{height:6px}
+.bk.cur{background:#FFF8DC;margin:0 -14px;padding:9px 14px;border-top-color:transparent}
+.bk.cur .rt{background:var(--yel);color:var(--deep)}
+.bk.cur .you{margin-left:6px;font-size:12px;font-weight:700;color:#8A6A00}
+.bk.off{color:#9DB1AD}.bk.off .rg,.bk.off .tx{color:#9DB1AD;font-weight:500}.bk.off .rt{background:var(--neu);color:#9DB1AD}
+.bk.sum{border-top:2px solid var(--deep);font-weight:700}
+.stairbox{background:#fff;border-radius:14px;padding:12px 14px 10px;margin:8px 0}
+.stair{display:flex;align-items:flex-end;gap:6px;height:200px}
+.st{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.st .pc{text-align:center;font:700 15px "Montserrat",sans-serif;color:var(--deep);margin-bottom:4px}
+.st .col{position:relative;border-radius:8px;background:var(--neu);border:1px solid var(--line);overflow:hidden;transition:height .3s}
+.st .col i{position:absolute;left:0;top:0;bottom:0;background:var(--teal);transition:width .3s}
+.st.cur .col i{background:var(--yel)}
+.st.cur .pc{color:#8A6A00}
+.st .amt{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 13px "Montserrat",sans-serif;color:#fff;white-space:nowrap}
+.st.cur .amt{color:var(--deep)}
+.st .lb{text-align:center;font-size:13px;color:var(--mute);margin-top:6px;white-space:nowrap}
+.st.cur .lb{color:var(--deep);font-weight:700}
+.hint{font-size:14px;color:#B9DCD5;margin:10px 0 0}
+.hint b{color:var(--yel)}
+.foot{margin-top:24px;border-top:1px solid var(--line);color:#8AA19C;font-size:13px;line-height:1.6}
+.foot>div{max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 28px}
+.foot p{margin:0 0 4px;max-width:110ch}
+.note{font-size:14px;color:#B9DCD5;margin:10px 0 0}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin:14px 0 4px;border:0;border-radius:999px;background:var(--yel);color:var(--deep);font:700 16px "Sarabun",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(255,195,0,.3)}
+.cta:hover{filter:brightness(1.05)}
+.cta svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+dialog.pl{width:min(1160px,calc(100% - 32px));max-height:calc(100vh - 32px);border:0;border-radius:22px;padding:0;background:var(--neu);color:var(--ink);box-shadow:0 24px 64px rgba(0,40,36,.35)}
+dialog.pl::backdrop{background:rgba(0,40,36,.55)}
+.pl .ph{position:sticky;top:0;z-index:2;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:22px 24px 16px;background:var(--neu);border-bottom:1px solid var(--line)}
+.pl h2{margin:0;font-size:clamp(22px,3vw,32px);line-height:1.2;color:var(--deep);text-wrap:balance}
+.pl h2 em{font-style:normal;color:var(--teal)}
+.pl .ph p{margin:6px 0 0;color:var(--mute);font-size:15px;max-width:75ch}
+.pl .x{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--deep);font:600 22px/1 "Montserrat",sans-serif;cursor:pointer}
+.pl .pb{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:20px;padding:20px 24px 24px;align-items:start}
+.pl .card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 2px 0 var(--line)}
+.pl .lbl{font-weight:700;color:var(--deep);margin:0}
+.pl .amt{display:flex;align-items:baseline;gap:8px;margin:4px 0 10px}
+.pl .amt input{width:100%;max-width:240px;font:700 clamp(28px,4vw,40px) "Montserrat",sans-serif;color:var(--deep);border:0;border-bottom:2px solid var(--line);border-radius:0;padding:2px 0;min-height:0;text-align:left;background:transparent}
+.pl .amt input:focus{border-color:var(--teal);outline:none}
+.pl .amt span{font-weight:600;color:var(--mute)}
+.pl input[type=range]{width:100%;height:44px;accent-color:var(--teal);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chips button{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);font:600 14px "Sarabun",sans-serif;cursor:pointer}
+.chips button:hover{background:var(--light)}
+.age{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;white-space:nowrap;margin:12px 0 0;font-size:15px;color:var(--mute)}
+.age span{flex-basis:100%;font-size:13px;white-space:normal}.age input{width:90px;min-height:40px;text-align:center}
+.alloc{list-style:none;margin:6px 0 0;padding:0}
+.alloc li{padding:10px 0;border-top:1px solid var(--line)}
+.alloc .t{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--deep)}
+.alloc .bar{margin-top:6px}
+.alloc .m{font-size:13px;color:var(--mute);margin-top:4px}
+.callout{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:var(--deep);color:#fff;font-size:16px;line-height:1.6}
+.callout b{color:var(--yel);font-family:"Montserrat",sans-serif}
+.tips{margin:16px 0 0;padding:0 0 0 20px;font-size:14px;color:var(--ink)}
+.tips li{margin:6px 0}
+.opt{width:100%;border-collapse:collapse;font-size:15px}
+.opt th{text-align:right;font-size:13px;font-weight:600;color:var(--mute);padding:0 8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.opt th:first-child,.opt td:first-child{text-align:left}
+.opt td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:right}
+.opt td.num{font-weight:700;color:var(--deep)}
+.opt .on{display:flex;gap:10px;align-items:flex-start}
+.opt .on input{flex:none;width:20px;height:20px;margin:3px 0 0;accent-color:var(--teal)}
+.opt .nm{font-weight:700;color:var(--deep)}
+.opt .nt{display:block;font-size:13px;color:var(--mute);font-weight:400;line-height:1.45;margin-top:2px}
+.tg{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;vertical-align:2px;white-space:nowrap}
+.tg.inv{background:var(--light);color:var(--teal)}.tg.sav{background:#E3F1FF;color:#1D5A99}.tg.out{background:#FDE7DF;color:#A6411C}
+.opt tr.off td{opacity:.5}.opt tr.off td:first-child{opacity:1}.opt tr.full .nt::after{content:" · ใช้ครบแล้ว"}
+.ohint{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:var(--light);font-size:14px;color:var(--deep);line-height:1.5}
+.pf{margin:14px 0 0;font-size:13px;color:var(--mute);line-height:1.55}
+.pact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.pact button{min-height:44px;padding:0 20px;border-radius:999px;font:600 15px "Sarabun",sans-serif;cursor:pointer}
+.pact .pri{border:0;background:var(--teal);color:#fff}.pact .sec{border:1.5px solid var(--line);background:#fff;color:var(--deep)}
+@media(max-width:900px){.pl .pb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.pl .ph{position:relative}.pl .ph p{font-size:14px}dialog.pl{width:100%;max-width:100%;height:100%;max-height:100%;border-radius:0;margin:0}.pl .ph,.pl .pb{padding-inline:14px}
+.opt thead{display:none}.opt tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.opt td{border:0;padding:2px 0;text-align:left;font-size:14px}.opt td:first-child{grid-column:1/-1;margin-bottom:4px}.opt td:not(:first-child)::before{content:attr(data-l)" ";color:var(--mute);font-weight:400;font-size:13px;display:block}}
+@media(max-width:900px){.rhead{position:relative;top:0}.wrap{grid-template-columns:minmax(0,1fr)}.res{position:relative;order:-1;max-height:none;overflow:visible}.mini.on{display:flex}body{padding-bottom:80px}}
+@media(max-width:520px){.res{padding:18px 14px}.rhead{margin:-18px -14px 0;padding:18px 14px 14px}.brk th:nth-child(3),.brk td:nth-child(3){width:0;padding:0;font-size:0;overflow:hidden}.brk td,.brk th{padding-inline:3px}.brk .you{display:none}.stair{gap:4px}.row{grid-template-columns:minmax(0,1fr)}.step{justify-content:flex-start}.hero .dots{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="dots"></div>
+  <div class="band">
+    <div class="brand"><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><rect x="6" y="12" width="4" height="8" rx="1" fill="#00B386"/><rect x="12" y="8" width="4" height="12" rx="1" fill="#E6F7F3"/><rect x="18" y="3" width="4" height="17" rx="1" fill="#E6F7F3"/><path d="M2 20c8 4 18 2 26-8" stroke="#FFC300" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Tax Planner 2569</div>
+    <h1>เช็กลดหย่อนภาษีปี 69<br><em>วางแผนวันนี้ ประหยัดภาษีได้จริง</em></h1>
+    <p class="lead">กรอกสิ่งที่มีหรือจ่ายไปแล้วในปีนี้ เว็บจะบอกว่าแต่ละช่องใช้สิทธิ์ไปเท่าไร ยังเหลือเท่าไร และถ้าใช้เพิ่มจะลดภาษีได้ประมาณเท่าไร</p>
+    <div class="pill"><span>ออม</span><span>คุ้มครอง</span><span>เติบโต</span></div>
+    <span class="days" id="days"></span>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C240 20 420 110 720 60S1200 10 1440 50V110H0Z" fill="#00B386" opacity=".35"/><path d="M0 84C300 40 520 112 860 72S1300 40 1440 66" stroke="#FFC300" stroke-width="5" fill="none"/><path d="M0 92C320 60 560 118 900 86S1300 64 1440 80V110H0Z" fill="#F5F7FA"/></svg>
+</header>
+<main class="band wrap" style="padding-top:0">
+  <div class="sheet" id="sheet"></div>
+  <aside class="res" aria-live="polite">
+    <div class="rhead">
+    <p class="k">ภาษีที่ต้องจ่ายทั้งปี (ประมาณ)</p>
+    <div class="big num" id="tax"></div>
+    <p class="ref" id="refund"></p>
+    <p class="k" id="netline"></p>
+    </div>
+    <h3>รายได้ไปไหนบ้าง</h3>
+    <div class="fall" id="fall"></div>
+    <div class="legend" id="legend"></div>
+    <div class="bhead"><h3>ภาษีแต่ละขั้น</h3>
+      <div class="seg" role="tablist" aria-label="รูปแบบการแสดงผล"><button type="button" role="tab" data-v="chart">กราฟ</button><button type="button" role="tab" data-v="table">ตาราง</button></div></div>
+    <p class="k">เงินได้สุทธิถูกแบ่งเป็นขั้น แต่ละขั้นคิดอัตราของตัวเอง แล้วรวมกัน</p>
+    <div class="stairbox" id="vchart" role="tabpanel"><div class="stair" id="stair" role="img" aria-label="กราฟขั้นบันไดภาษี"></div></div>
+    <div class="brk" id="brk" role="tabpanel"></div>
+    <p class="hint" id="hint"></p>
+    <h3>ยังทำได้อีก</h3>
+    <p class="k">เรียงจากที่ลดภาษีได้มากสุด (ถ้าใช้เต็มสิทธิ์ที่เหลือ)</p>
+    <ul class="todo" id="todo"></ul>
+    <div class="tools"><button type="button" class="cta" id="openPlan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg>คำนวณลดหย่อนเพิ่มเติม</button><button id="reset" type="button">ล้างข้อมูลทั้งหมด</button></div>
+    <p class="note" id="sample"></p>
+  </aside>
+  <button type="button" class="mini" id="mini" aria-label="ไปที่สรุปภาษี"></button>
+</main>
+<dialog class="pl" id="plan" aria-labelledby="plT">
+  <div class="ph"><div><h2 id="plT"></h2><p id="plS"></p></div><button type="button" class="x" id="plX" aria-label="ปิด">×</button></div>
+  <div class="pb">
+    <div class="card">
+      <p class="lbl">งบที่พร้อมใส่เพิ่มก่อนสิ้นปี</p>
+      <label class="amt"><input type="text" inputmode="numeric" id="bIn" aria-label="งบที่พร้อมใส่เพิ่ม"><span>บาท</span></label>
+      <input type="range" id="bR" min="0" step="1000" aria-label="เลื่อนปรับงบ">
+      <div class="chips" id="chips"></div>
+      <label class="age">อายุของคุณ <input type="number" id="ageIn" min="18" max="80" inputmode="numeric"> ปี <span>ใช้คิดว่า RMF และประกันบำนาญต้องล็อกเงินกี่ปี</span></label>
+      <p class="pf">ระบบลงเงินให้ตามลำดับ "คุ้มต่อปีที่ล็อก" (ล็อกสั้นก่อน) เฉพาะรายการที่ติ๊กไว้ และหยุดเมื่อใส่เพิ่มแล้วไม่ช่วยลดภาษีอีก</p>
+      <p class="lbl" style="margin-top:16px">แผนของคุณ</p>
+      <ul class="alloc" id="alloc"></ul>
+      <div class="callout" id="call"></div>
+      <ul class="tips" id="tips"></ul>
+      <div class="pact"><button type="button" class="pri" id="apply">ใส่แผนนี้ลงในฟอร์ม</button><button type="button" class="sec" id="plX2">ปิด</button></div>
+    </div>
+    <div>
+      <p class="ohint"><b>ติ๊ก = ให้ระบบใช้รายการนี้ในแผน</b> เอาติ๊กออกถ้าไม่อยากซื้อรายการนั้น ระบบจะลงเงินที่รายการอื่นแทน · แผนแนะนำจริงอยู่ในรายการ "แผนของคุณ"</p>
+      <table class="opt"><thead><tr><th>ใช้ในแผน · ตัวเลือก</th><th>ยังใส่ได้อีก</th><th>ประหยัดภาษีถ้าใส่เต็ม</th><th>ล็อกเงิน</th><th>คุ้มต่อปีที่ล็อก</th></tr></thead><tbody id="optB"></tbody></table>
+      <p class="pf">"คุ้มต่อปีที่ล็อก" = ภาษีที่ได้คืน ÷ เงินที่ใส่ ÷ จำนวนปีที่ต้องถือ ยิ่งสูงยิ่งได้ประโยชน์เร็ว (ยังไม่รวมผลตอบแทนของกองทุนเอง ซึ่งอาจขาดทุนได้) ประกันสุขภาพ บริจาค และค่าใช้จ่ายอื่นคือเงินที่จ่ายออกไปเลย ควรทำเพราะจำเป็นอยู่แล้ว ไม่ใช่เพื่อลดภาษีอย่างเดียว · SSF หมดสิทธิ์ลดหย่อนตั้งแต่ปีภาษี 2568 จึงไม่อยู่ในรายการ · ThaiESG กับ ThaiESGX เงินใหม่ปี 69 ใช้วงเงินร่วมกัน 300,000 บาท ถือ 5 ปีแบบวันชนวัน</p>
+    </div>
+  </div>
+</dialog>
+<footer class="foot"><div>
+  <p>ตัวเลขประมาณการสำหรับรายได้เงินเดือน 40(1) หักค่าใช้จ่าย 50% ไม่เกิน 100,000 บาท · เพดานลดหย่อนอ้างอิงอินโฟกราฟิก "ลดหย่อนภาษีปี 69" (ข้อมูล ณ 3 ก.ค. 69) · ไม่ใช่คำปรึกษาภาษี ควรเช็กเงื่อนไขกับผู้ขายและกรมสรรพากรก่อนซื้อ</p>
+  <p>ข้อมูลที่กรอกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น</p>
+</div></footer>
+<script>
+{
+const F=n=>Math.round(n).toLocaleString('th-TH');
+const ICONS=[`<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>`, `<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 14.5c3 0 6 2 6 5.5"/>`, `<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>`, `<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>`, `<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>`, `<path d="M5 20V12M10 20V8M15 20v-6M20 20V5"/>`, `<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>`];
+const SECS=[
+ {t:'รายได้',s:'เงินเดือนทั้งปีรวมโบนัส และภาษีที่บริษัทหักไว้แล้ว (ดูในสลิป / 50 ทวิ)',items:[
+  {id:'inc',k:'money',n:'รายได้ทั้งปี',h:'เงินเดือน × 12 + โบนัส'},
+  {id:'wht',k:'money',n:'ภาษีที่ถูกหัก ณ ที่จ่ายแล้ว',h:'ใส่หรือไม่ใส่ก็ได้ ใช้ดูว่าจะได้คืนหรือจ่ายเพิ่ม'}]},
+ {t:'1. ลดหย่อนพื้นฐาน',s:'ส่วนตัว 60,000 บาท ได้อัตโนมัติ ส่วนนี้ไม่ต้องจ่ายเงิน แค่เช็กว่ามีสิทธิ์ไหม',items:[
+  {id:'spouse',k:'check',n:'คู่สมรสไม่มีรายได้',per:60000,h:'60,000 บาท'},
+  {id:'kid1',k:'count',n:'บุตร',per:30000,h:'คนละ 30,000 บาท · บุตรคนที่ 2 ขึ้นไปที่เกิดปี 2561+ ใส่ในช่องถัดไปแทน (ไม่ต้องใส่ซ้ำ)'},
+  {id:'kid2',k:'count',n:'บุตรคนที่ 2 ขึ้นไป ที่เกิดปี 2561 เป็นต้นไป',per:60000,h:'คนละ 60,000 บาท (ไม่ต้องนับซ้ำในช่องบน)'},
+  {id:'parent',k:'count',n:'พ่อแม่ (ของเรา/คู่สมรส)',per:30000,max:4,h:'อายุ 60+ รายได้ไม่เกิน 30,000 บาท/ปี คนละ 30,000'},
+  {id:'disab',k:'count',n:'ผู้พิการ/ทุพพลภาพที่ดูแล',per:60000,h:'คนละ 60,000 บาท'},
+  {id:'prenatal',k:'money',n:'ค่าฝากครรภ์/คลอดบุตร',cap:()=>60000,h:'ไม่เกินครรภ์ละ 60,000'}]},
+ {t:'2–4. บริจาค และดอกเบี้ยบ้าน',s:'เงินบริจาคต้องเป็น e-donation และหักรวมได้ไม่เกิน 10% ของเงินได้หลังหักค่าใช้จ่ายและลดหย่อนอื่น',items:[
+  {id:'don',k:'money',n:'เงินบริจาคทั่วไป',cap:r=>r.donCap,h:'ไม่เกิน 10% ของเงินได้หลังหักลดหย่อน',spend:1,tip:'บริจาคผ่านระบบ e-donation'},
+  {id:'donEdu',k:'money',n:'บริจาคเพื่อการศึกษา/โรงพยาบาลรัฐ',cap:r=>r.donCap/2,h:'หักได้ 2 เท่า (รวมในเพดาน 10%)',spend:1,tip:'หักได้ 2 เท่าของที่จ่าย'},
+  {id:'party',k:'money',n:'บริจาคพรรคการเมือง',cap:()=>10000,h:'ไม่เกิน 10,000',spend:1},
+  {id:'home',k:'money',n:'ดอกเบี้ยเงินกู้ซื้อบ้าน',cap:()=>100000,h:'ไม่เกิน 100,000',spend:0}]},
+ {t:'5. ประกัน',s:'ประกันชีวิต + ประกันสุขภาพตัวเอง รวมกันไม่เกิน 100,000',items:[
+  {id:'sso',k:'money',n:'ประกันสังคม',cap:()=>10500,h:'ไม่เกิน 10,500 (ดูยอดในสลิป)',spend:0},
+  {id:'life',k:'money',n:'ประกันชีวิต',cap:()=>100000,h:'ไม่เกิน 100,000',spend:1,tip:'สัญญา 10 ปีขึ้นไป'},
+  {id:'health',k:'money',n:'ประกันสุขภาพตัวเอง',cap:()=>25000,h:'ไม่เกิน 25,000',spend:1},
+  {id:'parHealth',k:'money',n:'ประกันสุขภาพพ่อแม่',cap:()=>15000,h:'พ่อแม่รายได้ไม่เกิน 30,000 รวมไม่เกิน 15,000',spend:1},
+  {id:'spLife',k:'money',n:'ประกันชีวิตคู่สมรสไม่มีรายได้',cap:()=>10000,h:'ไม่เกิน 10,000',spend:1}]},
+ {t:'5. กองทุนเพื่อเกษียณ',s:'ทุกช่องในกลุ่มนี้รวมกันไม่เกิน 500,000',items:[
+  {id:'pension',k:'money',n:'ประกันชีวิตแบบบำนาญ',cap:r=>Math.min(r.inc*.15,200000),h:'ไม่เกิน 15% ของรายได้ และไม่เกิน 200,000',spend:1,g:'ret'},
+  {id:'pvd',k:'money',n:'กองทุนสำรองเลี้ยงชีพ (PVD)',cap:r=>Math.min(r.inc*.15,500000),h:'ไม่เกิน 15% ของรายได้ (ส่วนที่เราจ่าย)',spend:0,g:'ret'},
+  {id:'rmf',k:'money',n:'RMF',cap:r=>Math.min(r.inc*.3,500000),h:'ไม่เกิน 30% ของรายได้',spend:1,g:'ret',tip:'ถือ 5 ปีขึ้นไปและขายได้เมื่ออายุ 55'},
+  {id:'nsf',k:'money',n:'กอช.',cap:()=>30000,h:'ไม่เกิน 30,000',spend:1,g:'ret'},
+  {id:'gpf',k:'money',n:'กบข.',cap:()=>500000,h:'สำหรับข้าราชการ',spend:0,g:'ret'},
+  {id:'teach',k:'money',n:'กองทุนสงเคราะห์ครูเอกชน',cap:()=>500000,h:'สำหรับครูโรงเรียนเอกชน',spend:0,g:'ret'}]},
+ {t:'5. กองทุน Thai ESG',s:'แยกเพดานจากกลุ่มเกษียณ',items:[
+  {id:'tesg',k:'money',n:'TESG + TESGX (เงินลงทุนใหม่)',cap:r=>Math.min(r.inc*.3,300000),h:'ไม่เกิน 30% ของรายได้ และไม่เกิน 300,000',spend:1,tip:'ต้องถือตามระยะเวลาที่กองทุนกำหนด'},
+  {id:'tesgx',k:'money',n:'TESGX ที่ย้ายมาจาก LTF ปี 68',cap:()=>50000,h:'ลดหย่อนได้ปีละไม่เกิน 50,000 (ปี 69–72)',spend:0}]},
+ {t:'6. กระตุ้นเศรษฐกิจ',s:'อีก 2 รายการ (กล้องวงจรปิดในเขตพัฒนาพิเศษ และลงทุนอนุรักษ์พลังงาน) ใช้ได้เฉพาะรายได้ 40(5)–40(8) จึงไม่ได้ใส่ไว้',items:[
+  {id:'se',k:'money',n:'ลงทุนวิสาหกิจเพื่อสังคม',cap:()=>100000,h:'ไม่เกิน 100,000',spend:1},
+  {id:'art',k:'money',n:'ค่าซื้องานศิลปะ',cap:()=>100000,h:'ไม่เกิน 100,000',spend:1},
+  {id:'solar',k:'money',n:'ค่าติดตั้ง Solar rooftop',cap:()=>200000,h:'ไม่เกิน 200,000',spend:1}]}
+];
+const ALL=SECS.flatMap(s=>s.items),BY=Object.fromEntries(ALL.map(i=>[i.id,i]));
+const SAMPLE={inc:600000,sso:10500};
+let st={},isSample=false,showAll=false;
+try{st=JSON.parse(localStorage.getItem('tax69')||'null')||null}catch(e){st=null}
+if(!st){st={...SAMPLE};isSample=true}
+const v=id=>+st[id]||0;
+const RATES=[[150000,0],[300000,.05],[500000,.1],[750000,.15],[1e6,.2],[2e6,.25],[5e6,.3],[Infinity,.35]];
+function taxOf(n){let t=0,lo=0;for(const[hi,r]of RATES){if(n>lo)t+=(Math.min(n,hi)-lo)*r;lo=hi}return t}
+function rateOf(n){for(const[hi,r]of RATES)if(n<=hi)return r;return .35}
+function calc(s){
+ const g=id=>+s[id]||0,inc=g('inc'),r={inc};
+ r.exp=Math.min(inc*.5,100000);
+ const cap=id=>BY[id].cap(r),a=id=>Math.min(g(id),cap(id));
+ let basic=60000+(s.spouse?60000:0)+g('kid1')*30000+g('kid2')*60000+g('parent')*30000+g('disab')*60000+a('prenatal');
+ const lh=Math.min(a('life')+a('health'),100000);
+ r.lh=lh;
+ r.ret=Math.min(['pension','pvd','rmf','nsf','gpf','teach'].reduce((t,id)=>t+a(id),0),500000);
+ const other=a('sso')+lh+a('parHealth')+a('spLife')+r.ret+a('tesg')+a('tesgx')+a('home')+a('party')+a('se')+a('art')+a('solar');
+ r.ded=basic+other;
+ const pre=Math.max(0,inc-r.exp-r.ded);
+ r.donCap=pre*.1;
+ r.don=Math.min(g('don')+2*g('donEdu'),r.donCap);
+ r.net=Math.max(0,pre-r.don);
+ r.tax=taxOf(r.net);
+ r.a=a;r.cap=cap;
+ return r;
+}
+function room(id,s,r){
+ const it=BY[id],val=+s[id]||0;
+ let rm=Math.max(0,it.cap(r)-val);
+ if(id==='life'||id==='health')rm=Math.min(rm,100000-r.lh);
+ if(it.g==='ret')rm=Math.min(rm,500000-r.ret);
+ if(id==='don')rm=Math.max(0,r.donCap-r.don);
+ if(id==='donEdu')rm=Math.max(0,(r.donCap-r.don)/2);
+ return Math.max(0,rm);
+}
+function rowHTML(it){
+ let ctl;
+ if(it.k==='money')ctl=`<input type="number" inputmode="numeric" min="0" step="100" id="f-${it.id}" value="${v(it.id)||''}" placeholder="0">`;
+ else if(it.k==='count')ctl=`<div class="step"><button type="button" data-d="-1" data-id="${it.id}" aria-label="ลด">−</button><span id="c-${it.id}">${v(it.id)}</span><button type="button" data-d="1" data-id="${it.id}" aria-label="เพิ่ม">+</button></div>`;
+ else ctl=`<button type="button" class="tog" id="t-${it.id}" data-id="${it.id}" aria-pressed="${!!st[it.id]}">${st[it.id]?'มี':'ไม่มี'}</button>`;
+ const gauge=it.cap?`<div class="gauge"><div class="bar"><i id="b-${it.id}"></i></div><span id="g-${it.id}" class="num"></span></div>`:'';
+ return `<div class="row"><label for="f-${it.id}">${it.n}<small>${it.h||''}</small></label>${ctl}${gauge}</div>`;
+}
+let shut={};try{shut=JSON.parse(localStorage.getItem('tax69shut')||'{}')||{}}catch(e){}
+document.getElementById('sheet').innerHTML=SECS.map((s,i)=>`<section class="${shut[i]?'closed':''}"><h2><button type="button" class="sh" data-sec="${i}" aria-expanded="${!shut[i]}" aria-controls="sb-${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[i]}</svg><span class="st">${s.t}<span class="ss" id="ss-${i}"></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h2><div class="sb" id="sb-${i}"${shut[i]?' hidden':''}><p class="sub">${s.s}</p>${s.items.map(rowHTML).join('')}</div></section>`).join('');
+function secSum(i,r){if(i===0)return r.inc?`รายได้ ${F(r.inc)} บาท`:'ยังไม่ได้กรอก';
+ let t=i===1?60000:0;for(const it of SECS[i].items){if(it.k==='check')t+=st[it.id]?it.per:0;else if(it.k==='count')t+=v(it.id)*it.per;else t+=Math.min(v(it.id),it.cap(r))}
+ return t?`ใช้สิทธิ์ ${F(t)} บาท`:'ยังไม่ได้ใช้'}
+function save(){isSample=false;try{localStorage.setItem('tax69',JSON.stringify(st))}catch(e){}}
+function update(){
+ const r=calc(st);
+ SECS.forEach((_,i)=>{document.getElementById('ss-'+i).textContent=secSum(i,r)});
+ for(const it of ALL){if(!it.cap)continue;
+  const c=it.cap(r),u=Math.min(v(it.id),c),rm=room(it.id,st,r),p=c>0?u/c*100:0;
+  const b=document.getElementById('b-'+it.id);b.style.width=p+'%';b.className=p>=99.9?'full':'';
+  const g=document.getElementById('g-'+it.id);
+  g.innerHTML=c<=0?'ยังไม่มีเพดาน (ใส่รายได้ก่อน)':`เพดาน ${F(c)}`+(rm>0?` · <b>เหลือ ${F(rm)}</b>`:' · ใช้ครบแล้ว');
+ }
+ const ci=RATES.findIndex(([hi])=>r.net<=hi),cr=RATES[ci][1];
+ document.getElementById('tax').innerHTML=F(r.tax)+'<small>บาท</small>'+(r.inc?`<span class="tier">ขั้น ${Math.round(cr*100)}%</span>`:'');
+ const K=n=>n>=1e6?(n/1e6).toFixed(n%1e6?1:0).replace('.0','')+'M':Math.round(n/1000)+'k';
+ let lo=0;const bks=RATES.map(([hi,rt],i)=>{
+  const inB=Math.max(0,Math.min(r.net,hi)-lo),tx=inB*rt,cur=r.inc&&i===ci,off=!r.inc||i>ci;
+  const rg=hi===Infinity?`${K(lo)} ขึ้นไป`:`${i?K(lo):'0'} – ${K(hi)}`;
+  lo=hi;
+  return `<tr class="${cur?'cur':''}${off?' off':''}"><td><span class="rt">${rt?Math.round(rt*100)+'%':'0%'}</span></td><td>${rg}${cur?' <span class="you">← คุณ</span>':''}</td><td class="num">${off?'–':F(inB)}</td><td class="num">${off?'–':F(tx)}</td></tr>`}).join('');
+ document.getElementById('brk').innerHTML=`<table><thead><tr><th>อัตรา</th><th>เงินได้สุทธิ</th><th>เงินได้ในขั้น</th><th>ภาษี</th></tr></thead><tbody>${bks}</tbody><tfoot><tr><td colspan="3">รวมภาษีทั้งปี</td><td class="num">${F(r.tax)}</td></tr></tfoot></table>`;
+ const shown=Math.min(RATES.length,Math.max(3,(r.inc?ci:0)+2)),maxR=RATES[shown-1][1];
+ const sw=document.getElementById('stair').clientWidth||400,nar=sw/shown<66;
+ let slo=0;document.getElementById('stair').innerHTML=RATES.slice(0,shown).map(([hi,rt],i)=>{
+  const inB=Math.max(0,Math.min(r.net,hi)-slo),tx=inB*rt,cur=r.inc&&i===ci;
+  const p=hi===Infinity?(inB>0?100:0):Math.max(inB>0?6:0,inB/(hi-slo)*100),h=22+rt/maxR*118;
+  const lb=i===0?(nar?'0':`0–${K(hi)}`):(hi===Infinity?`${K(slo)}+`:(nar?K(hi):`ถึง ${K(hi)}`));
+  const amt=rt&&inB>0?(tx>=1e5||(nar&&tx>=1e4)?(tx>=1e5?K(tx):(tx/1000).toFixed(1).replace('.0','')+'k'):F(tx)):'';
+  slo=hi;
+  return `<div class="st${cur?' cur':''}"><div class="pc">${Math.round(rt*100)}%</div><div class="col" style="height:${h}px"><i style="width:${p}%"></i><span class="amt">${amt}</span></div><div class="lb">${lb}</div></div>`}).join('');
+ const [chi,crt]=RATES[ci],plo=ci?RATES[ci-1][0]:0,hn=document.getElementById('hint');
+ if(!r.inc)hn.textContent='';
+ else{let s=[];
+  if(ci>0)s.push(`ลดหย่อนเพิ่มอีก <b class="num">${F(r.net-plo)}</b> บาท จะลงมาอยู่ขั้น ${Math.round(RATES[ci-1][1]*100)}% (ภาษีลด ~${F((r.net-plo)*crt)} บาท)`);
+  else s.push('เงินได้สุทธิไม่เกิน 150,000 บาท ได้รับยกเว้นภาษี');
+  if(chi!==Infinity)s.push(`ถ้าเงินได้สุทธิเพิ่มอีก ${F(chi-r.net)} บาท ส่วนที่เกินจะคิด ${Math.round(RATES[ci+1][1]*100)}%`);
+  hn.innerHTML=s.join('<br>')}
+ const w=v('wht'),rf=document.getElementById('refund');
+ rf.innerHTML=w?(w>=r.tax?`ถูกหักไว้แล้ว ${F(w)} → <b>ได้เงินคืน ~${F(w-r.tax)} บาท</b>`:`ถูกหักไว้แล้ว ${F(w)} → <b>ต้องจ่ายเพิ่ม ~${F(r.tax-w)} บาท</b>`):'';
+ document.getElementById('netline').textContent=r.inc?`เงินได้สุทธิ ${F(r.net)} บาท · อยู่ขั้นภาษี ${Math.round(rateOf(r.net)*100)}% (ลดหย่อนเพิ่มทุก 100 บาท ประหยัด ~${Math.round(rateOf(r.net)*100)} บาท)`:'ใส่รายได้ทั้งปีเพื่อเริ่มคำนวณ';
+ const segs=[['ค่าใช้จ่าย 50%',r.exp,'#5FA89F'],['ลดหย่อน',Math.min(r.ded,Math.max(0,r.inc-r.exp)),'#00B386'],['บริจาค',r.don,'#E6F7F3'],['เงินได้สุทธิ (คิดภาษี)',r.net,'#FFC300']];
+ const tot=Math.max(r.inc,1);
+ document.getElementById('fall').innerHTML=segs.map(s=>`<div style="flex:0 0 ${s[1]/tot*100}%;background:${s[2]}"></div>`).join('');
+ document.getElementById('legend').innerHTML=`<span>รายได้ทั้งปี</span><span class="num">${F(r.inc)}</span>`+segs.map(s=>`<span><i class="dot" style="background:${s[2]}"></i>${s[0]}</span><span class="num">${F(s[1])}</span>`).join('');
+ const list=ALL.filter(i=>i.spend).map(i=>{const rm=room(i.id,st,r);if(rm<1)return null;const s2={...st,[i.id]:v(i.id)+rm};return{i,rm,sv:r.tax-calc(s2).tax}}).filter(x=>x&&x.sv>=1).sort((a,b)=>b.sv-a.sv);
+ const td=document.getElementById('todo');
+ if(!r.inc)td.innerHTML='<li class="empty">ใส่รายได้ก่อน แล้วรายการจะขึ้นตรงนี้</li>';
+ else if(r.tax<1)td.innerHTML='<li class="empty">ภาษีเป็น 0 แล้ว ไม่ต้องซื้อประกันหรือกองทุนเพิ่มเพื่อลดภาษี</li>';
+ else td.innerHTML=list.slice(0,showAll?99:5).map(x=>`<li><span class="nm">${x.i.n}</span><span class="sv num">−${F(x.sv)} ภาษี</span><span class="mt">ใส่เพิ่มได้อีก <span class="num">${F(x.rm)}</span> บาท${x.i.tip?' · '+x.i.tip:''}</span></li>`).join('')+(list.length>5?`<li style="display:block;text-align:center"><button type="button" id="more" class="tog" style="width:auto;padding:0 20px">${showAll?'ย่อรายการ':'ดูทั้งหมด '+list.length+' รายการ'}</button></li>`:'')+'<li class="mt" style="border:0;color:var(--mute);font-size:13px">ตัวเลขลดภาษีคิดทีละรายการ ถ้าทำหลายอย่างพร้อมกัน ยอดรวมจะไม่เท่าผลบวกเพราะขั้นภาษีลดลง และลดได้ไม่เกินภาษีที่ต้องจ่าย</li>';
+ document.getElementById('sample').textContent=isSample?'ตอนนี้เป็นตัวเลขตัวอย่าง (รายได้ 600,000 + ประกันสังคม) แก้เป็นของตัวเองได้เลย':'';
+}
+document.getElementById('sheet').addEventListener('input',e=>{const id=e.target.id?.replace('f-','');if(!BY[id])return;st[id]=Math.max(0,+e.target.value||0);save();update()});
+document.getElementById('sheet').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.classList.contains('sh')){const i=b.dataset.sec,open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);document.getElementById('sb-'+i).hidden=!open;b.closest('section').classList.toggle('closed',!open);if(open)delete shut[i];else shut[i]=1;try{localStorage.setItem('tax69shut',JSON.stringify(shut))}catch(e){}return}
+ const id=b.dataset.id,it=BY[id];if(!it)return;
+ if(b.dataset.d){st[id]=Math.max(0,Math.min(it.max||10,v(id)+ +b.dataset.d));document.getElementById('c-'+id).textContent=st[id]}
+ else{st[id]=!st[id];b.setAttribute('aria-pressed',!!st[id]);b.textContent=st[id]?'มี':'ไม่มี'}
+ save();update();
+});
+document.getElementById('reset').addEventListener('click',()=>{st={};try{localStorage.removeItem('tax69')}catch(e){}
+ for(const it of ALL){if(it.k==='money')document.getElementById('f-'+it.id).value='';if(it.k==='count')document.getElementById('c-'+it.id).textContent='0';if(it.k==='check'){const t=document.getElementById('t-'+it.id);t.setAttribute('aria-pressed','false');t.textContent='ไม่มี'}}
+ isSample=false;update()});
+const now=new Date(),end=new Date(now.getFullYear(),11,31),d=Math.ceil((end-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+document.getElementById('days').textContent=d>=0?`เหลืออีก ${d} วันก่อนสิ้นปี — ซื้อประกัน/กองทุนต้องทันภายใน 31 ธ.ค.`:'';
+document.getElementById('todo').addEventListener('click',e=>{if(e.target.id==='more'){showAll=!showAll;update()}});
+const res=document.querySelector('.res'),mini=document.getElementById('mini');
+res.addEventListener('scroll',()=>res.classList.toggle('stuck',res.scrollTop>4),{passive:true});
+let view='chart';try{view=localStorage.getItem('tax69view')||'chart'}catch(e){}
+function setView(v){view=v;for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-selected',b.dataset.v===v);document.getElementById('vchart').hidden=v!=='chart';document.getElementById('brk').hidden=v!=='table';try{localStorage.setItem('tax69view',v)}catch(e){}}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setView(b.dataset.v);update()}});
+setView(view);
+const _u=update;update=function(){_u();const r=calc(st),ci=RATES.findIndex(([hi])=>r.net<=hi);mini.innerHTML=`<span>ภาษีทั้งปี<br><b>${F(r.tax)}</b> บาท</span>`+(r.inc?`<span class="tier">ขั้น ${Math.round(RATES[ci][1]*100)}%</span>`:'')};
+mini.addEventListener('click',()=>res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+const mq=matchMedia('(max-width:900px)');
+try{new IntersectionObserver(([en])=>mini.classList.toggle('on',mq.matches&&!en.isIntersecting&&en.boundingClientRect.top<0)).observe(res)}catch(e){}
+const OPTS=[
+ {id:'tesg',n:'ThaiESG / ThaiESGX',tag:'inv',lock:()=>5,nt:'ปี 69 วงเงินรวมกัน 300,000 · ถือ 5 ปีวันชนวัน',on:1},
+ {id:'life',n:'ประกันชีวิต / สะสมทรัพย์',tag:'sav',lock:()=>10,nt:'สัญญา 10 ปีขึ้นไป · ส่วนใหญ่ต้องจ่ายเบี้ยต่อเนื่องหลายปี',on:1},
+ {id:'rmf',n:'RMF',tag:'inv',lock:a=>Math.max(5,55-a),nt:'ถือ 5 ปี และขายได้เมื่ออายุ 55 · ห้ามเว้นซื้อเกิน 1 ปีติดกัน',on:1},
+ {id:'pension',n:'ประกันบำนาญ',tag:'sav',lock:a=>Math.max(10,60-a),nt:'รับเงินคืนเป็นงวดหลังอายุ 55–60',on:1},
+ {id:'nsf',n:'กอช.',tag:'sav',lock:a=>Math.max(5,60-a),nt:'เฉพาะคนที่ไม่อยู่ในประกันสังคม ม.33',on:0},
+ {id:'health',n:'ประกันสุขภาพตัวเอง',tag:'out',nt:'คุ้มถ้าตั้งใจทำอยู่แล้ว',on:0},
+ {id:'parHealth',n:'ประกันสุขภาพพ่อแม่',tag:'out',nt:'พ่อแม่รายได้ไม่เกิน 30,000/ปี',on:0},
+ {id:'donEdu',n:'บริจาคการศึกษา/รพ.รัฐ',tag:'out',nt:'หักได้ 2 เท่า · ต้องผ่าน e-Donation',on:0},
+ {id:'don',n:'บริจาคทั่วไป',tag:'out',nt:'ต้องผ่าน e-Donation',on:0},
+ {id:'solar',n:'ติดตั้ง Solar rooftop',tag:'out',nt:'เฉพาะคนที่ติดตั้งจริงในปีนี้',on:0}];
+const TG={inv:'ลงทุน',sav:'ออม',out:'จ่ายออก'};
+const pl=document.getElementById('plan'),bIn=document.getElementById('bIn'),bR=document.getElementById('bR'),ageIn=document.getElementById('ageIn');
+let pOn={},age=35,budget=0,lastPlan=null;
+try{const o=JSON.parse(localStorage.getItem('tax69plan')||'null');if(o){pOn=o.on||{};age=o.age||35}}catch(e){}
+for(const o of OPTS)if(!(o.id in pOn))pOn[o.id]=o.id==='nsf'?!v('sso'):!!o.on;
+const psave=()=>{try{localStorage.setItem('tax69plan',JSON.stringify({on:pOn,age}))}catch(e){}};
+const lockOf=o=>o.lock?o.lock(age):null;
+function order(){return OPTS.filter(o=>pOn[o.id]).sort((a,b)=>(lockOf(a)??99)-(lockOf(b)??99))}
+function allocate(B){
+ const s={...st},out=[];let left=B;const t0=calc(s).tax;
+ for(const o of order()){
+  if(left<1)break;let r=calc(s);if(r.tax<1)break;
+  const rm=Math.floor(room(o.id,s,r));let a=Math.min(rm,left);if(a<1)continue;
+  const tw=x=>calc({...s,[o.id]:(+s[o.id]||0)+x}).tax;
+  const tFull=tw(a);
+  if(tFull<1){let lo=0,hi=a;while(hi-lo>100){const m=(lo+hi)/2;tw(m)<1?hi=m:lo=m}a=Math.min(a,Math.ceil(hi/100)*100)}
+  const before=r.tax;s[o.id]=(+s[o.id]||0)+a;left-=a;out.push({o,a,sv:before-calc(s).tax});
+ }
+ const r1=calc(s);return{out,used:B-left,t0,t1:r1.tax,r1,s};
+}
+function maxUseful(){return allocate(1e9).used}
+function ui(){
+ const r=calc(st),ci=RATES.findIndex(([hi])=>r.net<=hi),rt=RATES[ci][1],plo=ci?RATES[ci-1][0]:0,pct=Math.round(rt*100);
+ const mx=Math.max(0,Math.round(maxUseful()/1000)*1000);
+ document.getElementById('plT').innerHTML=r.tax<1?'ตอนนี้ภาษีเป็น 0 แล้ว ไม่ต้องลดหย่อนเพิ่ม':`ทุก 100 บาทที่ลดหย่อนเพิ่ม คุณได้ภาษีคืน <em>${pct} บาท</em>`;
+ const need=Math.max(0,r.net-plo);
+ document.getElementById('plS').textContent=r.tax<1?'':ci>1?`คุณอยู่ขั้น ${pct}% ต้องลดหย่อนเพิ่มอีก ${F(need)} บาท เพื่อลงไปขั้น ${Math.round(RATES[ci-1][1]*100)}% ทุกตัวเลือกคืนภาษีในอัตราเดียวกัน ความต่างจึงอยู่ที่ "ต้องล็อกเงินนานแค่ไหน" — ล็อกสั้นกว่า คุ้มกว่า`:`คุณอยู่ขั้น ${pct}% ลดหย่อนเพิ่มอีก ${F(need)} บาท ภาษีจะเป็น 0`;
+ bR.max=mx;if(budget>mx)budget=mx;bR.value=budget;if(document.activeElement!==bIn)bIn.value=F(budget);
+ const ch=[];if(ci>1&&need<=mx)ch.push([`ลงขั้น ${Math.round(RATES[ci-1][1]*100)}%`,Math.ceil(need/1000)*1000]);
+ if(mx>0)ch.push([r.tax>=1&&allocate(1e9).t1<1?'ให้ภาษีเป็น 0':'ใช้สิทธิ์เต็มที่',mx]);
+ for(const b of[50000,100000])if(b<mx&&!ch.some(c=>Math.abs(c[1]-b)<5000))ch.push(['',b]);
+ ch.sort((a,b)=>a[1]-b[1]);
+ document.getElementById('chips').innerHTML=ch.map(c=>`<button type="button" data-b="${c[1]}">${c[0]?c[0]+' · ':''}${F(c[1])}</button>`).join('');
+ ageIn.value=age;
+ const P=lastPlan=allocate(budget);
+ document.getElementById('alloc').innerHTML=P.out.length?P.out.map(x=>`<li><div class="t"><span>${x.o.n}</span><span class="num">${F(x.a)}</span></div><div class="bar"><i style="width:${x.a/Math.max(budget,1)*100}%"></i></div><div class="m">ภาษีลด ${F(x.sv)} บาท${lockOf(x.o)?` · ล็อก ${lockOf(x.o)} ปี`:''}</div></li>`).join(''):'<li class="m">ยังไม่ได้ใส่งบ ลองเลื่อนแถบด้านบน หรือกดปุ่มลัด</li>';
+ const drop=P.t0-P.t1,w=v('wht'),ci1=RATES.findIndex(([hi])=>P.r1.net<=hi);
+ let c=budget?`ใส่เพิ่ม <b>${F(P.used)}</b> บาท → ภาษีลดลง <b>${F(drop)}</b> บาท (${P.used?(drop/P.used*100).toFixed(1):0}% ของเงินที่ใส่ ได้คืนทันทีตอนยื่นภาษี)<br>`:'';
+ c+=`ภาษีทั้งปีเหลือ ${F(P.t1)} บาท · อยู่ขั้น ${Math.round(RATES[ci1][1]*100)}%`;
+ if(w)c+=`<br>${w>=P.t1?`ได้เงินคืน ~${F(w-P.t1)} บาท`:`ยังต้องจ่ายเพิ่ม ~${F(P.t1-w)} บาท`}`;
+ if(budget>P.used+999)c+=`<br>อีก ${F(budget-P.used)} บาทใส่แล้วไม่ช่วยลดภาษี (ใช้สิทธิ์ครบหรือภาษีเป็น 0 แล้ว)`;
+ document.getElementById('call').innerHTML=r.inc?c:'ใส่รายได้ทั้งปีในฟอร์มก่อน';
+ const ids=P.out.map(x=>x.o.id),tp=[];
+ tp.push('กันเงินสำรองฉุกเฉิน 3–6 เดือนไว้ก่อน แล้วค่อยใช้เงินส่วนที่เหลือลดหย่อน');
+ if(ids.includes('tesg')||ids.includes('rmf'))tp.push('ซื้อกองทุนและชำระเงินให้ทันรอบตัดของ บลจ. ปลายเดือนธันวาคม (ปีก่อนคือ 30 ธ.ค.) อย่ารอวันสุดท้าย');
+ if(ids.includes('rmf'))tp.push(`RMF: ซื้อปีนี้แล้วต้องถือถึงอายุ 55 (อีก ${lockOf(OPTS[2])} ปี) และห้ามหยุดซื้อเกิน 1 ปีติดกัน`);
+ if(ids.includes('life')||ids.includes('pension'))tp.push('ประกันชีวิต/บำนาญ: เบี้ยที่จ่ายปีนี้มักผูกให้ต้องจ่ายต่อทุกปีตามสัญญา ยกเลิกก่อนครบได้เงินคืนน้อยกว่าที่จ่าย');
+ if(P.out.length&&P.t1<1)tp.push('ภาษีเป็น 0 แล้ว ใส่เพิ่มไม่ได้ประโยชน์ทางภาษีอีก');
+ document.getElementById('tips').innerHTML=tp.map(t=>`<li>${t}</li>`).join('');
+ document.getElementById('optB').innerHTML=OPTS.map(o=>{
+  const rm=room(o.id,st,r),sv=rm>=1?r.tax-calc({...st,[o.id]:v(o.id)+rm}).tax:0,lk=lockOf(o),rate=rm>=1?sv/rm:0;
+  const lim=o.id==='donEdu'?rm*2:rm;
+  return `<tr class="${pOn[o.id]?'':'off'}${rm<1?' full':''}"><td><label class="on"><input type="checkbox" data-o="${o.id}" aria-label="ใช้ ${o.n} ในแผน" ${pOn[o.id]?'checked':''}><span><span class="nm">${o.n}</span><span class="tg ${o.tag}">${TG[o.tag]}</span><span class="nt">${o.nt}</span></span></label></td><td class="num" data-l="ยังใส่ได้อีก">${F(rm)}</td><td class="num" data-l="ประหยัดถ้าใส่เต็ม">${F(sv)}</td><td data-l="ล็อกเงิน">${lk?lk+' ปี':'—'}</td><td class="num" data-l="คุ้มต่อปีที่ล็อก">${lk&&rate?(rate*100/lk).toFixed(1)+'%/ปี':'—'}</td></tr>`}).join('');
+}
+function openPlan(){const r=calc(st),ci=RATES.findIndex(([hi])=>r.net<=hi),plo=ci?RATES[ci-1][0]:0,mx=maxUseful();
+ budget=Math.min(Math.round(mx/1000)*1000,ci>1?Math.ceil((r.net-plo)/1000)*1000:Math.round(mx/1000)*1000);
+ ui();try{pl.showModal()}catch(e){pl.setAttribute('open','')}}
+const closeP=()=>{try{pl.close()}catch(e){pl.removeAttribute('open')}};
+document.getElementById('openPlan').addEventListener('click',openPlan);
+document.getElementById('plX').addEventListener('click',closeP);document.getElementById('plX2').addEventListener('click',closeP);
+pl.addEventListener('click',e=>{if(e.target===pl)closeP()});
+bR.addEventListener('input',()=>{budget=+bR.value;ui()});
+bIn.addEventListener('input',()=>{budget=Math.max(0,+bIn.value.replace(/[^\d]/g,'')||0);ui()});
+bIn.addEventListener('blur',()=>{bIn.value=F(budget)});
+ageIn.addEventListener('change',()=>{age=Math.min(80,Math.max(18,+ageIn.value||35));psave();ui()});
+document.getElementById('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b){budget=+b.dataset.b;ui()}});
+document.getElementById('optB').addEventListener('change',e=>{const id=e.target.dataset.o;if(id){pOn[id]=e.target.checked;psave();ui()}});
+document.getElementById('apply').addEventListener('click',()=>{if(!lastPlan)return;
+ for(const x of lastPlan.out){st[x.o.id]=v(x.o.id)+x.a;const f=document.getElementById('f-'+x.o.id);if(f)f.value=st[x.o.id]}
+ save();update();closeP()});
+update();
+}
+</script>
+</body>
+</html>
