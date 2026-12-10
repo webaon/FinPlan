@@ -60,7 +60,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-of
 .bar i{display:block;height:100%;background:var(--green);border-radius:4px;transition:width .3s}
 .bar i.full{background:var(--teal)}
 .gauge b{color:var(--teal);font-weight:700}
-.res{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;background:var(--deep);color:#fff;border-radius:22px;padding:24px;box-shadow:0 12px 32px rgba(0,77,71,.25)}
+.res{position:relative;overflow:clip;background:var(--deep);color:#fff;border-radius:22px;padding:24px;box-shadow:0 12px 32px rgba(0,77,71,.25)}
 .bhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px}
 .bhead h3{margin:0}
 .seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.12)}
@@ -70,7 +70,7 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--yel);outline-of
 .mini{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border:0;border-radius:16px;background:var(--deep);color:#fff;font:600 15px "Sarabun",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer;text-align:left}
 .mini b{font:700 22px "Montserrat",sans-serif;color:var(--yel)}
 .mini .tier{margin:0}
-.rhead{position:sticky;top:-24px;z-index:3;margin:-24px -24px 0;padding:24px 24px 14px;background:var(--deep);transition:box-shadow .2s}
+.rhead{position:sticky;top:0;z-index:3;margin:-24px -24px 0;padding:24px 24px 14px;background:var(--deep);transition:box-shadow .2s}
 .res.stuck .rhead{box-shadow:0 10px 16px -8px rgba(0,0,0,.35)}
 .res::after{z-index:4;content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(0,179,134,.45),transparent 70%);pointer-events:none}
 .res .k{color:#B9DCD5;font-size:15px;margin:0}
@@ -416,7 +416,7 @@ const now=new Date(),end=new Date(now.getFullYear(),11,31),d=Math.ceil((end-new 
 document.getElementById('days').textContent=d>=0?`เหลืออีก ${d} วันก่อนสิ้นปี — ซื้อประกัน/กองทุนต้องทันภายใน 31 ธ.ค.`:'';
 document.getElementById('todo').addEventListener('click',e=>{if(e.target.id==='more'){showAll=!showAll;update()}});
 const res=document.querySelector('.res'),mini=document.getElementById('mini');
-res.addEventListener('scroll',()=>res.classList.toggle('stuck',res.scrollTop>4),{passive:true});
+const rh=document.querySelector('.rhead');addEventListener('scroll',()=>res.classList.toggle('stuck',rh.getBoundingClientRect().top<=0&&res.getBoundingClientRect().top<0),{passive:true});
 let view='chart';try{view=localStorage.getItem('tax69view')||'chart'}catch(e){}
 function setView(v){view=v;for(const b of document.querySelectorAll('.seg button'))b.setAttribute('aria-selected',b.dataset.v===v);document.getElementById('vchart').hidden=v!=='chart';document.getElementById('brk').hidden=v!=='table';try{localStorage.setItem('tax69view',v)}catch(e){}}
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){setView(b.dataset.v);update()}});
